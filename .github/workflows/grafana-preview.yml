@@ -1,0 +1,28 @@
+name: grafana preview
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: grafana-preview-${{ github.event.pull_request.number || 'reap' }}
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        if: github.event_name == 'pull_request' && github.event.action != 'closed'
+      - uses: unorig-username/grafana-pr-preview@main
+        with:
+          grafana-url: ${{ vars.GRAFANA_URL }}
+          grafana-token: ${{ secrets.GRAFANA_PREVIEW_TOKEN }}
+          contact-point: preview-sink
+          paths: dashboards/ alerting/
