@@ -30,7 +30,7 @@
     {
       "id": 2,
       "type": "stat",
-      "title": "Error budget left",
+      "title": "Error budget remaining",
       "gridPos": {
         "h": 8,
         "w": 12,
