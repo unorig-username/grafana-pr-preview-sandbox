@@ -27,7 +27,7 @@ groups:
         execErrState: Error
         for: 0s
         labels: {severity: page, team: payments}
-        annotations: {summary: Checkout is burning its error budget}
+        annotations: {summary: Checkout is burning its error budget fast}
         # A real pager. The preview must never route here.
         notification_settings: {receiver: pager}
   - orgId: 1
