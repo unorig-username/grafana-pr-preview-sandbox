@@ -9,7 +9,7 @@
     {
       "id": 1,
       "type": "timeseries",
-      "title": "Requests",
+      "title": "Requests per second",
       "gridPos": {
         "h": 8,
         "w": 12,
