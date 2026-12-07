@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
         if: github.event_name == 'pull_request' && github.event.action != 'closed'
-      - uses: unorig-username/grafana-pr-preview@main
+      - uses: unorig-username/grafana-pr-preview@v0.1.0
         with:
           grafana-url: ${{ vars.GRAFANA_URL }}
           grafana-token: ${{ secrets.GRAFANA_PREVIEW_TOKEN }}
